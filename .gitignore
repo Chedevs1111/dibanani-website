@@ -1,0 +1,7 @@
+.DS_Store
+*.zip
+# Server files go to the web host, not to GitHub Pages (which cannot run PHP)
+send.php
+.user.ini
+HOSTING.md
+unused-logos/
