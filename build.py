@@ -26,7 +26,7 @@ for folder, (num, _) in LOGOS.items():
         html = re.sub(r"\{\{header:\w+\}\}", lambda _: hdr, html)
         url = SITE + ("" if src.name == "index.html" else src.name)
         html = html.replace("{{url}}", url).replace("{{wa}}", WA).replace("{{wa_show}}", WA_SHOW)
-        html = html.replace("{{logo:h}}", svg.replace("PFX", "h")).replace("{{logo:f}}", svg.replace("PFX", "f")).replace("{{favicon}}", f"{num}/favicon.svg")
+        html = re.sub(r"\{\{logo:(\w)\}\}", lambda l: svg.replace("PFX", l[1]), html).replace("{{favicon}}", f"{num}/favicon.svg")
         if folder:
             html = re.sub(r'(href|src|poster)="(css|js|img|video|logo)/', r'\1="../\2/', html)
         (out / src.name).write_text(html)

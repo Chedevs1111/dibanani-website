@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#0e2a47">
 <link rel="icon" href="logo/dibanani/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/motion.css">
 <style>
 html,body{margin:0;height:100%;background:#081a2e;overflow:hidden;font-family:Inter,Arial,sans-serif}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
@@ -69,6 +70,8 @@ td.k{font-weight:600;color:var(--navy)}
 .d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 
+#wa-labels table{margin-top:40px}#wa-labels :is(th,td){padding-block:19px}
+
 /* ---------- motion ---------- */
 section>.eyebrow{animation:slideR .55s cubic-bezier(.2,.8,.2,1) both}
 section>h2{animation:rise .7s cubic-bezier(.2,.8,.2,1) .08s both}
@@ -102,7 +105,7 @@ table tr:nth-child(2){animation-delay:.15s}table tr:nth-child(3){animation-delay
 <section aria-roledescription="slide" aria-label="1 of 14" id="cover" data-transition="push" class="dark">
 <img class="bgimg zoombg" src="img/hero-poster.webp" alt="" data-alt="decorative">
 <div class="scrim"></div>
-<img class="rv" src="logo/dibanani/logo-white.svg" alt="Dibanani cc Occupational Healthcare. Hearing Tests, Lung Function Tests, Eye Tests &amp; Family Planning" style="position:absolute;left:128px;top:112px;width:500px;height:151px;object-fit:contain;object-position:left">
+<div class="lgo" role="img" aria-label="Dibanani cc Occupational Healthcare. Hearing Tests, Lung Function Tests, Eye Tests &amp; Family Planning" style="position:absolute;left:128px;top:112px;width:500px">{{logo:p}}</div>
 <div style="position:absolute;left:128px;top:330px;width:1050px">
 <p class="eyebrow rv">Website upgrade proposal</p>
 <h1 class="blurin" style="animation-delay:.25s">From website visit to booked medicals</h1>
@@ -135,7 +138,7 @@ table tr:nth-child(2){animation-delay:.15s}table tr:nth-child(3){animation-delay
 <p class="eyebrow">What visitors see</p>
 <h2>A WhatsApp button on every page</h2>
 <div style="display:grid;grid-template-columns:1080px 1fr;gap:56px;margin-top:48px;align-items:start">
-<img class="shot blurin" style="animation-delay:.2s" src="img/deck/desktop.jpg" alt="Dibanani homepage on a computer with the WhatsApp chat panel open, showing topic choices and name, company and message fields" style="width:1080px;height:680px;object-fit:cover;object-position:left top">
+<div style="position:relative"><img class="shot blurin" src="img/deck/desktop.jpg" alt="Dibanani homepage on a computer with the WhatsApp chat panel open, showing topic choices and name, company and message fields" style="animation-delay:.2s;width:1080px;height:680px;object-fit:cover;object-position:left top"><i class="ring" aria-hidden="true" style="position:absolute;left:8px;top:612px;width:60px;height:60px;box-sizing:border-box;border:5px solid #25d366;border-radius:50%;opacity:0"></i></div>
 <div class="fromR" style="display:flex;flex-direction:column;gap:28px;animation-delay:.45s">
 <p class="lead">Visitors tap the green button, pick what they need, add their name and press <b>Continue in WhatsApp</b>.</p>
 <p>The message opens ready to send, so it takes seconds, not a phone call during work hours.</p>
@@ -150,8 +153,13 @@ table tr:nth-child(2){animation-delay:.15s}table tr:nth-child(3){animation-delay
 <div style="display:grid;grid-template-columns:760px 1fr;gap:64px;margin-top:56px;align-items:start">
 <div class="card pop" style="animation-delay:.2s;background:#EFEAE2;border:none;padding:32px">
 <p style="font-size:24px;font-weight:600;color:#075E54;margin-bottom:16px">Message Dibanani receives</p>
-<div style="background:#D9FDD3;border-radius:20px 0 20px 20px;padding:28px 32px">
-<p style="color:#0E1A2B">Hi Dibanani, book medicals please.<br><br>Name: Thandi<br>Company: West Coast Fish<br>Message: 25 staff need annual medicals<br><br><b>#MEDICALS · Ref DB-261220-AK4</b><br>from home page</p>
+<div class="msg" style="background:#D9FDD3;border-radius:20px 0 20px 20px;padding:28px 32px">
+<p style="--i:0;color:#0E1A2B;margin-bottom:40px">Hi Dibanani, book medicals please.</p>
+<p style="--i:1;color:#0E1A2B">Name: Thandi</p>
+<p style="--i:2;color:#0E1A2B">Company: West Coast Fish</p>
+<p style="--i:3;color:#0E1A2B;margin-bottom:40px">Message: 25 staff need annual medicals</p>
+<p style="--i:4;color:#0E1A2B"><b>#MEDICALS · Ref DB-261220-AK4</b></p>
+<p style="--i:5;color:#0E1A2B">from home page</p>
 </div>
 <p style="font-size:24px;margin-top:16px">Example only. Names are made up.</p>
 </div>
@@ -263,7 +271,8 @@ table tr:nth-child(2){animation-delay:.15s}table tr:nth-child(3){animation-delay
 <section aria-roledescription="slide" aria-label="14 of 14" id="close" data-transition="fade" class="dark">
 <img class="bgimg zoombg" src="img/consult.webp" alt="" data-alt="decorative">
 <div class="scrim"></div>
-<div style="position:absolute;left:128px;top:260px;width:1000px">
+<div class="lgo" role="img" aria-label="Dibanani cc Occupational Healthcare. Hearing Tests, Lung Function Tests, Eye Tests &amp; Family Planning" style="position:absolute;left:128px;top:96px;width:500px">{{logo:q}}</div>
+<div style="position:absolute;left:128px;top:330px;width:1000px">
 <p class="eyebrow rv">Next step</p>
 <h1 class="blurin" style="animation-delay:.2s">Found on Google. Answered on WhatsApp. Booked again next year.</h1>
 <p class="lead rv d5" style="margin-top:36px">Che Ribeiro de Souza · Beleza Digital Media<br>081 716 0246</p>

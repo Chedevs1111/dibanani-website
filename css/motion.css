@@ -1,0 +1,48 @@
+/* Motion for the presentation and the WhatsApp and SEO proposal. Screen only, so PDFs always print the finished slides. */
+.lgo .dlogo{display:block;width:100%;height:auto;overflow:visible;--e:#4d5561}
+.lgo .e{fill:#4d5561}.lgo .b{fill:#cfd4da}.lgo .h,.lgo .nm{fill:#fff}.lgo .oc{fill:#ff6a6e}.lgo .tx{fill:#e8eef6}
+@media screen and (prefers-reduced-motion:no-preference){
+ .lgo{--o:cubic-bezier(.2,.8,.2,1);--s:cubic-bezier(.3,1.5,.5,1)}
+ .lgo .rod{animation:lg-drop .7s var(--o) both}
+ .lgo .wing{transform-origin:-3px 19px;animation:lg-unfold 1.1s .35s var(--s) both,lg-flap 1s 2.5s ease-in-out}
+ .lgo .snk{animation:lg-wind 1s .4s ease-out both}
+ .lgo .nm path{animation:lg-rise .6s calc(.5s + var(--i)*.06s) var(--o) both}
+ .lgo .oc{animation:lg-wipe .8s 1.05s var(--o) both}
+ .lgo .tx{animation:lg-rise .6s 1.5s var(--o) both}
+
+ /* presentation: .m waits until its slide is on screen, then plays its own move (--k) after its turn (--d) */
+ .mo .m{opacity:0}
+ .mo .lgo:not(.in) *{animation:none}
+ .mo .m.in{opacity:1;animation:var(--k,mo-rise) .8s calc(var(--d,0)*.11s + .1s) cubic-bezier(.2,.8,.2,1) both}
+ .mo .lgo.in{animation:none}
+ .mo .m.in.pic img,.mo .m.in.box>div:first-child>img{animation:mo-zoom 1.6s calc(var(--d,0)*.11s + .1s) cubic-bezier(.2,.8,.2,1) both}
+ .mo .m.in .num{animation:mo-pop .7s calc(var(--d,0)*.11s + .45s) cubic-bezier(.3,1.5,.5,1) both}
+ .mo .sheet.in>.bg{animation:mo-ken 7s ease-out both}
+ .mo .sheet.in>.ring-bg{animation:mo-staff 2.4s cubic-bezier(.2,.8,.2,1) both}
+ .mo.present .sheet.now{animation:mo-push .6s cubic-bezier(.2,.8,.2,1) both}
+ .mo.present.back .sheet.now{animation-name:mo-back}
+
+ /* proposal */
+ .ring{animation:ring 1.5s 1.4s ease-out 3 both}
+ .msg>*{animation:mo-rise .5s calc(.7s + var(--i)*.22s) cubic-bezier(.2,.8,.2,1) both}
+ .msg{transform-origin:100% 0;animation:mo-pop .6s .5s cubic-bezier(.3,1.3,.5,1) both}
+}
+@keyframes lg-drop{from{opacity:0;transform:translateY(-16px)}}
+@keyframes lg-unfold{from{opacity:0;transform:rotate(-70deg) scale(.2)}}
+@keyframes lg-flap{30%{transform:rotate(13deg)}65%{transform:rotate(-7deg)}}
+@keyframes lg-wind{from{clip-path:inset(100% -2px -2px)}to{clip-path:inset(-2px)}}
+@keyframes lg-rise{from{opacity:0;transform:translateY(9px)}}
+@keyframes lg-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes mo-rise{from{opacity:0;transform:translateY(34px)}}
+@keyframes mo-head{from{opacity:0;filter:blur(12px);transform:translateY(18px) scale(1.03)}}
+@keyframes mo-side{from{opacity:0;transform:translateX(70px)}}
+@keyframes mo-card{from{opacity:0;transform:translateY(60px) rotate(2deg) scale(.94)}}
+@keyframes mo-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes mo-pic{from{clip-path:inset(0 100% 0 0 round 22px)}to{clip-path:inset(0 round 22px)}}
+@keyframes mo-zoom{from{transform:scale(1.22)}}
+@keyframes mo-ken{from{transform:scale(1.14)}}
+@keyframes mo-pop{0%{opacity:0;transform:scale(.4)}100%{transform:none}}
+@keyframes mo-staff{from{opacity:0;transform:translateX(120px) rotate(8deg)}}
+@keyframes mo-push{from{opacity:0;transform:translateX(110px)}}
+@keyframes mo-back{from{opacity:0;transform:translateX(-110px)}}
+@keyframes ring{0%{opacity:0;transform:scale(.8)}25%{opacity:1}100%{opacity:0;transform:scale(2)}}
