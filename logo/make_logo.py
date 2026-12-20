@@ -1,4 +1,4 @@
-"""Redraw the original Dibanani logo as sharp vector art. Units are the pixels of the original 388 x 122 image.
+"""The original Dibanani logo, redrawn as sharp vector art with the (Pty) Ltd company name. Units are the pixels of the original 388 x 122 image.
 Needs macOS (Times New Roman, Arial, Tahoma) and fontTools. Run: python3 logo/make_logo.py"""
 import math, pathlib
 from fontTools.ttLib import TTFont
@@ -26,12 +26,10 @@ def glyphs(font, runs, x0, x1, base):
         pen = SVGPathPen(gs, ntos=n); gs[g].draw(TransformPen(pen, (s, 0, 0, -s, x0 - left + gx + i * gap, base)))
         if pen.getCommands(): res.append(pen.getCommands())
     return res, gap
-name, g1 = glyphs("Times New Roman Bold.ttf", [("D", 59.6), ("IBANANI", 44.6)], 98, 330.5, 59.3)
-cc, g2 = glyphs("Times New Roman Bold.ttf", [("cc", 46)], 344.3, 381, 59.3)
-reg, g3 = glyphs("Tahoma.ttf", [("Reg nr 1995/035124/23", 10.9)], 162, 275, 70.8)
-occ, g4 = glyphs("Arial Bold.ttf", [("OCCUPATIONAL HEALTHCARE", 20.4)], 68, 380, 95)
+name, g1 = glyphs("Times New Roman Bold.ttf", [("D", 70), ("IBANANI", 52.4)], 98, 381, 68)
+occ, g4 = glyphs("Arial Bold.ttf", [("OCCUPATIONAL HEALTH (PTY) LTD", 19)], 68, 381, 93)
 tag, g5 = glyphs("Arial.ttf", [("Hearing Tests, Lung Function Tests, Eye Tests & Family Planning", 12.7)], 18, 381, 111)
-print("letter gaps", *(round(g, 2) for g in (g1, g2, g3, g4, g5)))
+print("letter gaps", *(round(g, 2) for g in (g1, g4, g5)))
 
 # ---------- emblem ----------
 def leaf(x0, y0, x1, y1, w, bend):
@@ -105,17 +103,17 @@ THEME = {"colour": dict(e="#5f666f", b="#c9ced5", h="#fafbfc", name="#23259c", o
 def vars_(t): return ";".join(f"--{k}:{v}" for k, v in THEME[t].items())
 RULES = ".e{fill:var(--e)}.b{fill:var(--b)}.h{fill:var(--h)}.nm{fill:var(--name)}.oc{fill:var(--occ)}.tx{fill:var(--text)}"
 def words(split=False, short=False):
-    nm = "".join(f'<path style="--i:{i}" d="{d}"/>' for i, d in enumerate(name + cc)) if split else f'<path d="{"".join(name + cc)}"/>'
+    nm = "".join(f'<path style="--i:{i}" d="{d}"/>' for i, d in enumerate(name)) if split else f'<path d="{"".join(name)}"/>'
     if short: return f'<g class="nm">{nm}</g><path class="oc" d="{"".join(occ)}"/>'
-    return (f'<g class="nm">{nm}</g><path class="tx rg" d="{"".join(reg)}"/><path class="oc" d="{"".join(occ)}"/><path class="tx tg" d="{"".join(tag)}"/>')
+    return (f'<g class="nm">{nm}</g><path class="oc" d="{"".join(occ)}"/><path class="tx tg" d="{"".join(tag)}"/>')
 def concrete(svg, t):
     """Plain colours instead of CSS variables, so the files open in Word, Illustrator and so on."""
     for k, v in THEME[t].items(): svg = svg.replace(f"var(--{k})", v)
-    for c, k in (("e","e"),("b","b"),("h","h"),("nm","name"),("oc","occ"),("tx","text"),("tx rg","text"),("tx tg","text")): svg = svg.replace(f'class="{c}"', f'fill="{THEME[t][k]}"')
+    for c, k in (("e","e"),("b","b"),("h","h"),("nm","name"),("oc","occ"),("tx","text"),("tx tg","text")): svg = svg.replace(f'class="{c}"', f'fill="{THEME[t][k]}"')
     return svg
 NS = 'xmlns="http://www.w3.org/2000/svg"'
-FULL, SHORT, MARK = "0 0 385 116", "0 0 385 97", "0 0 102.6 88"
-TITLE = "<title>Dibanani cc Occupational Healthcare. Hearing Tests, Lung Function Tests, Eye Tests &amp; Family Planning</title>"
+FULL, SHORT, MARK = "0 0 385 116", "0 0 385 98", "0 0 102.6 88"
+TITLE = "<title>Dibanani Occupational Health (Pty) Ltd. Hearing Tests, Lung Function Tests, Eye Tests &amp; Family Planning</title>"
 w = lambda f, s: (OUT / f).write_text(s)
 for t in THEME:
     w(f"logo-{t}.svg", concrete(f'<svg {NS} viewBox="{FULL}">{TITLE}{defs("d")}{emblem("d")}{words()}</svg>', t))
