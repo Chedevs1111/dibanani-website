@@ -127,6 +127,10 @@ const y=$('#yr');if(y)y.textContent=new Date().getFullYear();
     label();
   }
 
+  // Full logo at the top of the page, short logo once the visitor scrolls. Two limits, so it never flickers.
+  const hdr=$('.hdr'),fit=()=>hdr.classList.toggle('small',scrollY>(hdr.classList.contains('small')?20:110));
+  addEventListener('scroll',fit,{passive:true});fit();
+
   /* ---------- motion ---------- */
   const root=document.documentElement,moves=root.classList.contains('anim');
   if(moves){

@@ -14,6 +14,8 @@ This is a preview. Its forms open the visitor's own email app, because GitHub Pa
 ## Editing
 
 Edit the pages in `src/`, then run `python3 build.py`. Do not edit the pages in the main folder: they are overwritten.
-PDFs are made by printing each page to PDF from Chrome.
+Then run `./make_pdfs.sh` to remake the PDFs (Mac with Google Chrome).
+
+The logo is the original Dibanani logo, redrawn as vector art by `logo/make_logo.py`. The files are in `logo/dibanani/`.
 
 Photo, video and font credits: [CREDITS.md](CREDITS.md). The logo and brand belong to Dibanani.

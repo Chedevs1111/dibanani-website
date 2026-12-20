@@ -2,14 +2,14 @@
 import pathlib, re
 root = pathlib.Path(__file__).parent
 LOGOS = {
-    "": ("3", "Come together"),
+    "": ("dibanani", "Original logo, redrawn"),
 }
 p = {n: (root / "src/partials" / f"{n}.html").read_text() for n in ("head", "header", "footer")}
 
 for folder, (num, _) in LOGOS.items():
     out = root / folder
     out.mkdir(exist_ok=True)
-    svg = (root / f"logo/{num}/mark-inline.svg").read_text()
+    svg = (root / f"logo/{num}/logo-inline.svg").read_text()
     for src in sorted((root / "src").glob("*.html")):
         html = src.read_text()
         m = re.search(r"\{\{header:(\w+)\}\}", html)
@@ -18,7 +18,7 @@ for folder, (num, _) in LOGOS.items():
         hdr = re.sub(r" +>", ">", hdr)
         html = html.replace("{{head}}", p["head"]).replace("{{footer}}", p["footer"])
         html = re.sub(r"\{\{header:\w+\}\}", lambda _: hdr, html)
-        html = html.replace("{{mark}}", svg).replace("{{favicon}}", f"{num}/favicon.svg")
+        html = html.replace("{{logo:h}}", svg.replace("PFX", "h")).replace("{{logo:f}}", svg.replace("PFX", "f")).replace("{{favicon}}", f"{num}/favicon.svg")
         if folder:
             html = re.sub(r'(href|src|poster)="(css|js|img|video|logo)/', r'\1="../\2/', html)
         (out / src.name).write_text(html)
