@@ -102,13 +102,46 @@ if(q){
   q.addEventListener('submit',async e=>{
     e.preventDefault();
     if(!check(steps[i]))return;
-    const d=data(),val=k=>d.find(r=>r[0]===k)[1];
-    const res=await send(q,{form:'quote',company:val('Company'),name:val('Contact person'),email:val('Email'),phone:val('Phone'),site:val('Site location'),services:val('Services'),size:val('Number of employees'),notes:$('#notes').value.trim()});
+    const d=data(),val=k=>d.find(r=>r[0]===k)[1],ref=leadRef();
+    const res=await send(q,{form:'quote',company:val('Company'),name:val('Contact person'),email:val('Email'),phone:val('Phone'),site:val('Site location'),services:val('Services'),size:val('Number of employees'),notes:$('#notes').value.trim(),ref});
     if(res==='retry')return;
-    $('#quoteMail').href=mailto('Quote request: '+d[0][1],d.map(([k,v])=>k+': '+v));
+    $('#quoteMail').href=mailto('Quote request '+ref+': '+d[0][1],[...d.map(([k,v])=>k+': '+v),'Reference: '+ref]);
+    const waText=['Hi Dibanani, I would like a quote.','',...d.map(([k,v])=>k+': '+v),'','#QUOTE · Ref '+ref+' · from website quote form'].join('\n');
+    $$('#quoteWa,#quoteWa2').forEach(a=>{if(WA)a.href=waLink(waText)});$$('.qref').forEach(b=>b.textContent=ref);
+    track('quote_submit',{result:res});
     q.hidden=true;$('.prog').hidden=true;const done=$(res==='ok'?'#quoteDone':'#quoteFail');done.hidden=false;done.focus();
   });
   show(0,false);
+}
+
+
+/* ---------- WhatsApp CRM ----------
+   Every chat starts with a reference and a #TAG so Dibanani can label it in WhatsApp Business
+   (labels: New enquiry > Quote sent > Booked > Done > Annual recall). */
+const dock=$('.wa-dock'),WA=dock?dock.dataset.wa:'';
+const leadRef=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return 'DB-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,5).toUpperCase()};
+const waLink=text=>'https://wa.me/'+WA+'?text='+encodeURIComponent(text);
+const pageName=()=>{const f=location.pathname.split('/').pop().replace('.html','');return !f||f==='index'?'home page':f.replace(/-/g,' ')+' page'};
+const track=(name,params)=>{try{window.gtag&&gtag('event',name,params);window.dataLayer&&dataLayer.push({event:name,...params})}catch{}};
+if(dock){
+  const fab=$('.wa-fab',dock),panel=$('#waPanel'),form=$('#waForm');
+  const open=o=>{panel.hidden=!o;fab.setAttribute('aria-expanded',o);dock.classList.toggle('open',o);if(o){$('#waName').focus();track('whatsapp_open',{page:pageName()})}else fab.focus()};
+  fab.addEventListener('click',()=>open(panel.hidden));
+  $('.wa-x',panel).addEventListener('click',()=>open(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false)});
+  // Plain WhatsApp links open the short form first, so every chat arrives tagged.
+  $$('[data-wa-open]').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();open(true)}));
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=$('#waName').value.trim();
+    if(!name){$('#waErr').textContent='Please add your name.';$('#waName').setAttribute('aria-invalid','true');$('#waName').focus();return}
+    $('#waErr').textContent='';
+    const topic=$('input[name=topic]:checked',form),co=$('#waCo').value.trim(),msg=$('#waMsg').value.trim(),ref=leadRef();
+    const text=['Hi Dibanani, '+topic.nextElementSibling.textContent.toLowerCase()+' please.','','Name: '+name,co?'Company: '+co:'',msg?'Message: '+msg:'','','#'+topic.value+' · Ref '+ref+' · from '+pageName()].filter((l,k,a)=>l||a[k-1]).join('\n');
+    track('whatsapp_lead',{topic:topic.value,page:pageName()});
+    window.open(waLink(text),'_blank','noopener');
+    open(false);
+  });
 }
 
 /* footer year */

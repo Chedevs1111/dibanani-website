@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /src/
+Disallow: /login.php
+Sitemap: https://dibanani.co.za/sitemap.xml
