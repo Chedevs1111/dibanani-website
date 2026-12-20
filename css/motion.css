@@ -1,4 +1,4 @@
-/* Motion for the presentation and the WhatsApp and SEO proposal. Screen only, so PDFs always print the finished slides. */
+/* Motion for the presentation, company profile, brand guide, and WhatsApp and SEO proposal. Screen only, so PDFs always print the finished slides. */
 .lgo .dlogo{display:block;width:100%;height:auto;overflow:visible;--e:#4d5561}
 .lgo .e{fill:#4d5561}.lgo .b{fill:#cfd4da}.lgo .h,.lgo .nm{fill:#fff}.lgo .oc{fill:#ff6a6e}.lgo .tx{fill:#e8eef6}
 @media screen and (prefers-reduced-motion:no-preference){
@@ -10,7 +10,8 @@
  .lgo .oc{animation:lg-wipe .8s 1.05s var(--o) both}
  .lgo .tx{animation:lg-rise .6s 1.5s var(--o) both}
 
- /* presentation: .m waits until its slide is on screen, then plays its own move (--k) after its turn (--d) */
+ .a4{--r:18px}
+ /* documents: .m waits until its slide (or, on tall pages, the item itself) is on screen, then plays its own move (--k) after its turn (--d) */
  .mo .m{opacity:0}
  .mo .lgo:not(.in) *{animation:none}
  .mo .m.in{opacity:1;animation:var(--k,mo-rise) .8s calc(var(--d,0)*.11s + .1s) cubic-bezier(.2,.8,.2,1) both}
@@ -38,7 +39,8 @@
 @keyframes mo-side{from{opacity:0;transform:translateX(70px)}}
 @keyframes mo-card{from{opacity:0;transform:translateY(60px) rotate(2deg) scale(.94)}}
 @keyframes mo-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes mo-pic{from{clip-path:inset(0 100% 0 0 round 22px)}to{clip-path:inset(0 round 22px)}}
+@keyframes mo-pic{from{clip-path:inset(0 100% 0 0 round var(--r,22px))}to{clip-path:inset(0 round var(--r,22px))}}
+@keyframes mo-fill{from{clip-path:inset(100% 0 0 round 22px)}to{clip-path:inset(0 round 22px)}}
 @keyframes mo-zoom{from{transform:scale(1.22)}}
 @keyframes mo-ken{from{transform:scale(1.14)}}
 @keyframes mo-pop{0%{opacity:0;transform:scale(.4)}100%{transform:none}}
