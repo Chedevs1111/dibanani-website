@@ -7,6 +7,7 @@ Website, brand guide, presentation and company profile.
 | Website | https://chedevs1111.github.io/dibanani-website/ | |
 | Brand guide (CI) | https://chedevs1111.github.io/dibanani-website/brand.html | [brand.pdf](pdf/brand.pdf) |
 | Presentation | https://chedevs1111.github.io/dibanani-website/presentation.html | [presentation.pdf](pdf/presentation.pdf) |
+| WhatsApp CRM and SEO proposal | https://chedevs1111.github.io/dibanani-website/whatsapp-seo-presentation.html | |
 | Company profile | https://chedevs1111.github.io/dibanani-website/profile.html | [profile.pdf](pdf/profile.pdf) |
 
 This is a preview. Its forms open the visitor's own email app, because GitHub Pages cannot send email.
